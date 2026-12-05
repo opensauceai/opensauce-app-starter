@@ -1,5 +1,6 @@
 <!doctype html>
-<html lang="en">
+<!-- ★ YOUR THEME: change the word after data-theme to one of: default · clean-paper · deep-forest · warm-sunset · midnight — then commit. That one word is the whole switch. Worksheet 9 walks you through it. -->
+<html lang="en" data-theme="default">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,35 +8,36 @@
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
   <title>OurList</title>
+  <link rel="stylesheet" href="/themes.css">
   <style>
-    :root { font: 100%/1.5 system-ui, sans-serif; color: #26352a; background: #faf6eb; }
+    :root { font-size: 100%; line-height: 1.5; font-family: var(--font-body); color: var(--ink); background: var(--bg); }
     * { box-sizing: border-box; }
     body { margin: 0; }
     main { max-width: 38rem; margin: 0 auto; padding: 2rem 1rem; }
     header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
-    h1 { margin: 0; font-size: 2.5rem; letter-spacing: -.04em; }
-    h2 { margin-top: 0; line-height: 1.2; }
-    section { margin-top: 1.25rem; padding: clamp(1rem, 4vw, 1.75rem); background: #fffdf7; border: 1px solid #e4decf; border-radius: 1rem; }
+    h1 { margin: 0; font-size: 2.5rem; font-family: var(--font-head); font-weight: var(--head-weight); letter-spacing: var(--head-spacing); }
+    h2 { margin-top: 0; line-height: 1.2; font-family: var(--font-head); }
+    section { margin-top: 1.25rem; padding: clamp(1rem, 4vw, 1.75rem); background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; }
     label { display: block; }
     form label { margin-bottom: .35rem; font-weight: 600; }
     .field-row { display: flex; flex-wrap: wrap; gap: .5rem; }
     input, button { font: inherit; }
     input:not([type="checkbox"]), button { min-height: 44px; border-radius: .55rem; padding: .55rem .8rem; }
-    input:not([type="checkbox"]) { flex: 1 1 10rem; width: 100%; min-width: 0; border: 1px solid #777e71; background: white; color: inherit; }
-    button { border: 1px solid #2f5d3a; background: #2f5d3a; color: white; cursor: pointer; font-weight: 600; }
-    button.secondary { background: transparent; color: #2f5d3a; }
+    input:not([type="checkbox"]) { flex: 1 1 10rem; width: 100%; min-width: 0; border: 1px solid var(--field-border); background: var(--field-bg); color: inherit; }
+    button { border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); cursor: pointer; font-weight: 600; }
+    button.secondary { background: transparent; color: var(--accent); }
     button:disabled { opacity: .6; cursor: wait; }
-    :focus-visible { outline: 3px solid #2f5d3a; outline-offset: 3px; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
     #google-button { margin-top: .75rem; }
     #items { padding: 0; list-style: none; }
-    #items li { display: flex; align-items: center; justify-content: space-between; gap: .5rem; border-top: 1px solid #e4decf; padding: .4rem 0; }
+    #items li { display: flex; align-items: center; justify-content: space-between; gap: .5rem; border-top: 1px solid var(--border); padding: .4rem 0; }
     #items label { display: flex; align-items: center; min-height: 44px; gap: .6rem; min-width: 0; overflow-wrap: anywhere; cursor: pointer; }
-    input[type="checkbox"] { width: 1.4rem; height: 1.4rem; flex: none; accent-color: #2f5d3a; }
+    input[type="checkbox"] { width: 1.4rem; height: 1.4rem; flex: none; accent-color: var(--accent); }
     input:checked + span { text-decoration: line-through; }
-    #invite { border-top: 1px solid #e4decf; padding-top: 1rem; }
-    #invite-code { display: block; color: #2f5d3a; font-size: 1.5rem; letter-spacing: .16em; }
+    #invite { border-top: 1px solid var(--border); padding-top: 1rem; }
+    #invite-code { display: block; color: var(--accent); font-size: 1.5rem; letter-spacing: .16em; }
     #notice { margin: 0; }
-    #notice:not(:empty) { margin-top: 1rem; padding: .65rem .85rem; background: #eaf1e7; border-radius: .55rem; }
+    #notice:not(:empty) { margin-top: 1rem; padding: .65rem .85rem; background: var(--notice-bg); border-radius: .55rem; }
     [hidden] { display: none !important; }
   </style>
   <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
