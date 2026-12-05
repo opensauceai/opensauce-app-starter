@@ -51,7 +51,7 @@ jobs:
           printf '%s' "$FIREBASE_SERVICE_ACCOUNT" > "$credentials"
           export GOOGLE_APPLICATION_CREDENTIALS="$credentials"
           unset FIREBASE_SERVICE_ACCOUNT
-          npx --yes firebase-tools@14 deploy --only firestore:rules --project "$FIREBASE_PROJECT_ID" --non-interactive
+          node .github/scripts/deploy-rules.mjs
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
