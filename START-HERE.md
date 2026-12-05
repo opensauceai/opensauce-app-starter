@@ -16,11 +16,11 @@ This page is the fast path. Three companions travel with it — keep them nearby
    - **It worked when** you see your project's overview.
    - **Common mistake** opening App Hosting. The deploy workflow sets up your classic Hosting site.
 
-2. Open **Build → Authentication → Get started → Sign-in method**. Choose **Email/Password**, turn on **Email/Password** and **Email link (passwordless sign-in)**, then save. Choose **Google**, turn it on, pick your support email if asked, then save.
+2. In the left menu, under **Project shortcuts**, open **Authentication**. Click **Get started**, then open the **Sign-in method** tab. Choose **Email/Password**, turn on **Email/Password** and **Email link (passwordless sign-in)**, then save. Choose **Google**, turn it on, pick your support email if asked, then save.
    - **It worked when** Email/Password and Google both show as enabled and the email-link switch is on.
    - **Common mistake** saving Email/Password without turning on its email-link switch.
 
-3. Open **Build → Firestore Database → Create database**. Choose the Standard edition if asked, keep the database ID as **(default)**, choose a location, then select **Start in production mode** and create the database. Test mode locks your database after 30 days.
+3. In the left menu, click **Firestore** under **Project shortcuts** (or open **Databases & Storage → NoSQL → Firestore Database**), then click **Create database**. Choose the Standard edition if asked, keep the database ID as **(default)**, choose the location it suggests, then select **Start in production mode** and create the database. Test mode locks your database after 30 days.
    - **It worked when** you see the empty database and its **Data** tab.
    - **Common mistake** choosing Realtime Database or giving your Firestore database a custom ID.
 
