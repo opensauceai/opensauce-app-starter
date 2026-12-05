@@ -15,8 +15,8 @@ This page is the map, not the road. The **Worksheets (1–9)** are the step-by-s
 5. **Worksheet 5 — Run the workflow and go live.** The deploy key goes in GitHub Secrets, your Project ID in GitHub Variables, your `PROJECT-ID.web.app` address in Firebase's authorized domains — then **Run workflow** and your app is live. Nothing in this kit ever requires a credit card; if a screen asks for billing, you clicked a paid door (Fixes F-09 / F-12).
 6. **Worksheet 6 — Sign in and watch it sync.** Sign in on your phone, add an item, watch it appear on a second screen by itself.
 7. **Worksheet 7 — Install it like an app.** The Install Steps document puts the app on your home screen, one platform at a time.
-8. **Worksheet 8 — Make one change that's yours.** One small change, redeployed by the same workflow.
-9. **Worksheet 9 — Brand theme.** Repaint your app in one word. Post-launch, by choice — never part of the road to live.
+8. **Worksheet 8 — Connect your AI and make one change that's yours.** Connect whichever AI you already use so it sees your real app (paste the file, share the repo link, or use its own GitHub connection if it offers one), then make changes by asking in normal words — ask, commit, Run workflow, see it live. The Never-Paste Rule lives here: your deploy key, passwords, and secret values never enter an AI chat. A closing part covers the paid-AI upgrade honestly — free AI only goes so far, and our first recommendation is a Claude subscription; an upgrade, never a requirement.
+9. **Worksheet 9 — Brand theme.** Repaint your app in one word — by hand, or by asking your connected AI from Worksheet 8. Post-launch, by choice — never part of the road to live.
 
 ## Your kit companions
 
