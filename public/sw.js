@@ -1,8 +1,8 @@
 "use strict";
 
-const cacheName = "ourlist-v1";
+const cacheName = "ourlist-v2";
 const shell = [
-  "/", "/index.html", "/app.js", "/manifest.webmanifest",
+  "/", "/index.html", "/app.js", "/themes.css", "/manifest.webmanifest",
   "/icons/icon-192.png", "/icons/icon-512.png",
   "/icons/icon-maskable-512.png", "/icons/apple-touch-icon.png"
 ];
