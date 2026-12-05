@@ -1,8 +1,10 @@
 # Start here
 
-> **First time building? Follow Worksheets 1–7, not this summary. Use this page as a quick map once you've launched.**
+> **First time building? Do not build from this overview — open Worksheet 1 so you don't miss the 3 hidden switches. Follow the Worksheets, not this summary; use this page as a quick map once you've launched.**
 
 This page is the map, not the road. The **Worksheets (1–9)** are the step-by-step path — every click, every blank to fill in (your Project ID, your live address, your invite code). Where this map and a worksheet ever disagree, **the worksheet wins**.
+
+> **The $0 Rule: Nothing in this kit ever requires a credit card. If GitHub, Firebase, or Google Cloud asks for billing info or offers a 'Free Trial,' STOP — you clicked a paid door. Close it and check Fixes F-09 / F-12.**
 
 ## The map
 
