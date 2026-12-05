@@ -130,15 +130,25 @@ const ruleset = await createResponse.json();
 console.log(`Rules accepted by Firebase (${ruleset.name}).`);
 
 // 3. Point the live cloud.firestore release at the new ruleset.
+// The Rules API wraps this call: the release goes in a "release" field
+// and the list of fields being changed travels with it.
 const releaseName = `projects/${projectId}/releases/cloud.firestore`;
 const patchResponse = await fetch(
-  `https://firebaserules.googleapis.com/v1/${releaseName}?updateMask=rulesetName`,
+  `https://firebaserules.googleapis.com/v1/${releaseName}`,
   {
     method: "PATCH",
     headers: authHeaders,
-    body: JSON.stringify({ name: releaseName, rulesetName: ruleset.name }),
+    body: JSON.stringify({
+      release: { name: releaseName, rulesetName: ruleset.name },
+      updateMask: "rulesetName",
+    }),
   }
 );
+if (patchResponse.status === 404) {
+  fail(
+    "Your Firestore security rules have never been published yet, so there is nothing for this workflow to update. Do this once: open your Firebase console, go to Firestore Database, open the Rules tab, and click Publish. After that one click, this workflow keeps your rules updated by itself."
+  );
+}
 if (!patchResponse.ok) {
   const text = await patchResponse.text();
   fail(
