@@ -1,0 +1,58 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Each person signs in with their own account.
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    match /usedInviteCodes/{code} {
+      // Keep a permanent record of each code so old items can't reappear under a new list.
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['ownerId'])
+        && request.resource.data.ownerId == request.auth.uid
+        && getAfter(/databases/$(database)/documents/lists/$(code)).data.ownerId == request.auth.uid;
+    }
+
+    match /lists/{listId} {
+      // Knowing the private invite code lets a guest use this document's address.
+      // A guest can only add their own ID, keeping every other field and member.
+      function joiningWithCode() {
+        return resource.data.inviteCode == listId
+          && !(request.auth.uid in resource.data.memberIds)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['memberIds'])
+          && request.resource.data.memberIds == resource.data.memberIds.concat([request.auth.uid]);
+      }
+
+      // Only members can open a list or find it in their own list search.
+      allow read: if signedIn() && request.auth.uid in resource.data.memberIds;
+
+      // Start a new list with the signed-in person as its owner and only member.
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['title', 'ownerId', 'memberIds', 'inviteCode', 'createdAt'])
+        && listId.matches('^[A-HJ-NP-Z2-9]{6}$')
+        && !exists(/databases/$(database)/documents/usedInviteCodes/$(listId))
+        && getAfter(/databases/$(database)/documents/usedInviteCodes/$(listId)).data.ownerId == request.auth.uid
+        && request.resource.data.inviteCode == listId
+        && request.resource.data.ownerId == request.auth.uid
+        && request.resource.data.memberIds == [request.auth.uid];
+
+      // Members can change the title. A guest with the code can join themselves.
+      allow update: if signedIn() && (
+        (request.auth.uid in resource.data.memberIds
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['title']))
+        || joiningWithCode()
+      );
+
+      // Only the owner can remove the list.
+      allow delete: if signedIn() && resource.data.ownerId == request.auth.uid;
+
+      match /items/{itemId} {
+        // Look up the list to check whether the signed-in person belongs to it.
+        allow read, write: if signedIn()
+          && request.auth.uid in get(/databases/$(database)/documents/lists/$(listId)).data.memberIds;
+      }
+    }
+    // Every other document path is closed by default.
+  }
+}

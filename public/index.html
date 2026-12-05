@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf6eb">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <title>OurList</title>
+  <style>
+    :root { font: 100%/1.5 system-ui, sans-serif; color: #26352a; background: #faf6eb; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 38rem; margin: 0 auto; padding: 2rem 1rem; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    h1 { margin: 0; font-size: 2.5rem; letter-spacing: -.04em; }
+    h2 { margin-top: 0; line-height: 1.2; }
+    section { margin-top: 1.25rem; padding: clamp(1rem, 4vw, 1.75rem); background: #fffdf7; border: 1px solid #e4decf; border-radius: 1rem; }
+    label { display: block; }
+    form label { margin-bottom: .35rem; font-weight: 600; }
+    .field-row { display: flex; flex-wrap: wrap; gap: .5rem; }
+    input, button { font: inherit; }
+    input:not([type="checkbox"]), button { min-height: 44px; border-radius: .55rem; padding: .55rem .8rem; }
+    input:not([type="checkbox"]) { flex: 1 1 10rem; width: 100%; min-width: 0; border: 1px solid #777e71; background: white; color: inherit; }
+    button { border: 1px solid #2f5d3a; background: #2f5d3a; color: white; cursor: pointer; font-weight: 600; }
+    button.secondary { background: transparent; color: #2f5d3a; }
+    button:disabled { opacity: .6; cursor: wait; }
+    :focus-visible { outline: 3px solid #2f5d3a; outline-offset: 3px; }
+    #google-button { margin-top: .75rem; }
+    #items { padding: 0; list-style: none; }
+    #items li { display: flex; align-items: center; justify-content: space-between; gap: .5rem; border-top: 1px solid #e4decf; padding: .4rem 0; }
+    #items label { display: flex; align-items: center; min-height: 44px; gap: .6rem; min-width: 0; overflow-wrap: anywhere; cursor: pointer; }
+    input[type="checkbox"] { width: 1.4rem; height: 1.4rem; flex: none; accent-color: #2f5d3a; }
+    input:checked + span { text-decoration: line-through; }
+    #invite { border-top: 1px solid #e4decf; padding-top: 1rem; }
+    #invite-code { display: block; color: #2f5d3a; font-size: 1.5rem; letter-spacing: .16em; }
+    #notice { margin: 0; }
+    #notice:not(:empty) { margin-top: 1rem; padding: .65rem .85rem; background: #eaf1e7; border-radius: .55rem; }
+    [hidden] { display: none !important; }
+  </style>
+  <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script defer src="/firebase-config.js"></script>
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>OurList</h1>
+      <button id="sign-out" class="secondary" type="button" hidden>Sign out</button>
+    </header>
+    <p id="notice" role="status" aria-live="polite"></p>
+
+    <section id="setup" hidden>
+      <h2>Your list is almost ready</h2>
+      <p>Paste your Firebase config into <code>public/firebase-config.js</code> and deploy again. Start Here in your GitHub repo walks you through it.</p>
+    </section>
+
+    <section id="sign-in" hidden>
+      <h2>Sign in</h2>
+      <form id="email-form">
+        <label for="email">Email address</label>
+        <div class="field-row">
+          <input id="email" type="email" autocomplete="email" required>
+          <button type="submit">Email me a sign-in link</button>
+        </div>
+      </form>
+      <button id="google-button" class="secondary" type="button">Continue with Google</button>
+    </section>
+
+    <section id="list-view" hidden>
+      <h2 id="list-title">Our Household List</h2>
+      <form id="add-form">
+        <label for="item-text">New item</label>
+        <div class="field-row">
+          <input id="item-text" placeholder="e.g. Oat milk" maxlength="200" required>
+          <button type="submit">Add item</button>
+        </div>
+      </form>
+      <p id="empty-list" hidden>Your list is empty.</p>
+      <ul id="items" aria-label="List items"></ul>
+      <div id="invite">
+        <h3>Invite</h3>
+        <p>Share this code with someone you want on your list.<strong id="invite-code"></strong></p>
+        <form id="join-form">
+          <label for="join-code">Join another list by code</label>
+          <div class="field-row">
+            <input id="join-code" maxlength="6" autocapitalize="characters" autocomplete="off" spellcheck="false" required>
+            <button type="submit" class="secondary">Join list</button>
+          </div>
+        </form>
+      </div>
+    </section>
+    <noscript><p>Turn on JavaScript to use OurList.</p></noscript>
+  </main>
+</body>
+</html>
