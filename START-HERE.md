@@ -2,6 +2,16 @@
 
 On the template's GitHub page, click **Use this template → Create a new repository**. Open your new repo and keep it open while you set up Firebase.
 
+## Your kit companions
+
+This page is the fast path. Three companions travel with it — keep them nearby:
+
+- **The Worksheets (1–9)** — this same path, slowed down, with blanks to fill in as you go: your Project ID, your live address, your invite code, all written down by you. When a step here feels quick, the matching worksheet walks it.
+- **The Fix Library** — when a screen does not match what this page or a worksheet says, look there first. Every fix has the same shape: what you see, what it means, the fix. Most stucks are already in it.
+- **The Install Steps** — when your app is live, that document puts it on your phone's home screen like a real app, one platform at a time.
+
+**Stuck? Go in this order:** the Fix Library first. If your problem is not in it, copy the exact words of the error, paste them to your AI, and say: *"I'm a beginner, walk me through the fix."* That move works on anything in this kit.
+
 1. Open the [Firebase console](https://console.firebase.google.com/) and click **Create a project**. Pick a name and follow the prompts. You can leave Google Analytics off. If you see **App Hosting**, skip it. OurList uses classic **Hosting**.
    - **It worked when** you see your project's overview.
    - **Common mistake** opening App Hosting. The deploy workflow sets up your classic Hosting site.
@@ -19,7 +29,7 @@ On the template's GitHub page, click **Use this template → Create a new reposi
    - **Common mistake** copying the full SDK example or leaving any of the four placeholders.
 
 5. Give GitHub permission to deploy to your project.
-   - **5a.** In Firebase, open **Project settings → Service accounts → Generate new private key** and download the JSON file. You can also use **Google Cloud Console → IAM & Admin → Service Accounts** to create a deploy account with the **Firebase Hosting Admin**, **Firebase Rules Admin**, and **Firebase Viewer** roles and create a JSON key under **Keys → Add key → Create new key**. Open the downloaded file in a text editor. In GitHub, go to **Settings → Secrets and variables → Actions → Secrets → New repository secret**. Name it `FIREBASE_SERVICE_ACCOUNT` and paste the whole JSON file into the secret box.
+   - **5a.** In Firebase, open **Project settings → Service accounts → Generate new private key** and download the JSON file. If there is no **Generate new private key** button on your screen, the Fix Library's **F-16** has the other way to get a key — follow that fix exactly. Open the downloaded file in a text editor. In GitHub, go to **Settings → Secrets and variables → Actions → Secrets → New repository secret**. Name it `FIREBASE_SERVICE_ACCOUNT` and paste the whole JSON file into the secret box.
    - **5b.** On the same GitHub Actions settings page, click **Variables → New repository variable**. Name it `FIREBASE_PROJECT_ID`. Paste the project ID from Firebase **Project settings → General** as the value.
    - **It worked when** the Actions settings show the secret name and the project ID variable. The secret value is hidden.
    - **Common mistake** pasting the project name or full web address into the variable. Use only the project ID. Keep your password and key private.
