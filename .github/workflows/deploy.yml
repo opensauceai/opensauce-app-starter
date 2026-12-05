@@ -12,7 +12,29 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  check-config:
+    name: Check whether Firebase is connected yet
+    runs-on: ubuntu-latest
+    outputs:
+      ready: ${{ steps.check.outputs.ready }}
+    steps:
+      - id: check
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          FIREBASE_PROJECT_ID: ${{ vars.FIREBASE_PROJECT_ID }}
+        run: |
+          if [ -n "$FIREBASE_SERVICE_ACCOUNT" ] && [ -n "$FIREBASE_PROJECT_ID" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+            echo "Firebase is connected (deploy secret + project ID found). The deploy job will run."
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Deploy skipped — Firebase is not connected yet::This run stopped early on purpose, and it is not a failure. This repo does not have its deploy secret and Project ID yet (that is Worksheet 5), so there is nothing to deploy. Saving a file — like the Worksheet 4 config paste — starts one of these short practice runs; it waits here, green, until Worksheet 5 connects Firebase. After that, every save deploys your app for real."
+          fi
+
   deploy:
+    name: Deploy to Firebase Hosting
+    needs: check-config
+    if: needs.check-config.outputs.ready == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
