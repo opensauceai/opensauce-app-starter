@@ -1,0 +1,103 @@
+/* ============================================================
+   THE PAINT BOX — every color and font for OurList lives here.
+
+   How themes work: each theme is one block below. A block is
+   just a list of paint colors (the words that start with --)
+   plus the fonts for headings and body text.
+
+   THE SWITCH: open index.html — the comment at the very top
+   shows you the one word to change. Change it to any theme
+   name from this file — default, clean-paper, deep-forest,
+   warm-sunset, midnight — then commit. That one word repaints
+   the whole app. Worksheet 9 walks you through it.
+
+   Want your own theme? Copy any block, give it a new name,
+   and change its colors. Every block must list ALL the paints —
+   if one is missing, that part of the app keeps the default.
+   ============================================================ */
+
+/* DEFAULT — the app's original look: warm paper, deep green.
+   These are the exact colors OurList shipped with. */
+:root {
+  --bg: #faf6eb;
+  --surface: #fffdf7;
+  --ink: #26352a;
+  --accent: #2f5d3a;
+  --accent-ink: #ffffff;
+  --border: #e4decf;
+  --field-border: #777e71;
+  --field-bg: #ffffff;
+  --notice-bg: #eaf1e7;
+  --font-head: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --head-spacing: -0.04em;
+  --head-weight: 700;
+}
+
+/* Clean Paper — bright, tidy, notebook neat */
+[data-theme="clean-paper"] {
+  --bg: #fbfaf6;
+  --surface: #ffffff;
+  --ink: #23262b;
+  --accent: #2b50aa;
+  --accent-ink: #ffffff;
+  --border: #ddd9cd;
+  --field-border: #8a8d94;
+  --field-bg: #ffffff;
+  --notice-bg: #e9edf7;
+  --font-head: Georgia, "Times New Roman", serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --head-spacing: -0.01em;
+  --head-weight: 700;
+}
+
+/* Deep Forest — calm, outdoorsy, a little serious */
+[data-theme="deep-forest"] {
+  --bg: #14261b;
+  --surface: #1e3827;
+  --ink: #edf4ec;
+  --accent: #e3b341;
+  --accent-ink: #251a02;
+  --border: #35543d;
+  --field-border: #5f8268;
+  --field-bg: #24402c;
+  --notice-bg: #22402c;
+  --font-head: "Avenir Next", "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --head-spacing: -0.02em;
+  --head-weight: 700;
+}
+
+/* Warm Sunset — friendly, cozy, golden-hour */
+[data-theme="warm-sunset"] {
+  --bg: #fdeee0;
+  --surface: #fff8ef;
+  --ink: #462f28;
+  --accent: #b4461f;
+  --accent-ink: #ffffff;
+  --border: #efd5bd;
+  --field-border: #b08a72;
+  --field-bg: #ffffff;
+  --notice-bg: #fbe3cb;
+  --font-head: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --head-spacing: 0em;
+  --head-weight: 700;
+}
+
+/* Midnight — dark, calm, night-owl */
+[data-theme="midnight"] {
+  --bg: #0f1729;
+  --surface: #182540;
+  --ink: #e9eff9;
+  --accent: #7cc0ff;
+  --accent-ink: #0a1526;
+  --border: #2c4066;
+  --field-border: #54719c;
+  --field-bg: #1d2f4d;
+  --notice-bg: #1d2f4d;
+  --font-head: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --head-spacing: 0.01em;
+  --head-weight: 800;
+}
