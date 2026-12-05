@@ -39,6 +39,30 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Check the three Project IDs match
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          FIREBASE_PROJECT_ID: ${{ vars.FIREBASE_PROJECT_ID }}
+        run: |
+          node -e '
+            const fs = require("fs");
+            const fail = (m) => { console.error(m); process.exit(1); };
+            let sa;
+            try { sa = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT || ""); }
+            catch (e) { fail("STOP — your deploy key could not be read, so this deploy was stopped before anything was published. The file pasted into the FIREBASE_SERVICE_ACCOUNT secret does not look like a complete key file. Redo Worksheet 5, Part A: download a fresh key file, open it as plain text, and paste the whole thing into the secret. See Fix F-15 in the Fix Library."); }
+            const fromKey = (sa && sa.project_id) || "";
+            const fromVar = (process.env.FIREBASE_PROJECT_ID || "").trim();
+            const cfg = fs.readFileSync("public/firebase-config.js", "utf8");
+            const m = cfg.match(/projectId\s*:\s*"([^"]+)"/);
+            const fromCfg = m ? m[1] : "";
+            if (!fromKey || !fromVar || !fromCfg) {
+              fail("STOP — a Project ID is missing somewhere, so this deploy was stopped before anything was published. Found: deploy key file = \"" + (fromKey || "missing") + "\", GitHub variable FIREBASE_PROJECT_ID = \"" + (fromVar || "missing") + "\", public/firebase-config.js = \"" + (fromCfg || "missing") + "\". Check Worksheet 4 (the config paste) and Worksheet 5, Part B (the variable). See Fix F-15 in the Fix Library.");
+            }
+            if (fromKey !== fromVar || fromVar !== fromCfg) {
+              fail("STOP — your Project IDs do not match, so this deploy was stopped before anything was published. Your app files, your deploy key, and your GitHub setting are pointing at different Firebase projects.\n - In your deploy key file: " + fromKey + "\n - In GitHub Variables (FIREBASE_PROJECT_ID): " + fromVar + "\n - In public/firebase-config.js: " + fromCfg + "\nAll three must be the exact same Project ID — the one you wrote on Worksheet 3. Fix the one that is wrong, then press Run workflow again. See Fix F-15 in the Fix Library.");
+            }
+            console.log("Project ID check passed: your config file, your deploy key, and your GitHub variable all point at " + fromVar + ".");
+          '
       - name: Deploy Firestore rules
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
